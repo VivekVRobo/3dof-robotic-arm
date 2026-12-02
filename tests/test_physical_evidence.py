@@ -109,3 +109,15 @@ def test_simulated_rows_are_blocked(tmp_path):
 
     assert summary["bundle_status"] == "blocked"
     assert "all rows must be labelled evidence_type=physical-measurement" in summary["errors"]
+
+
+def test_non_object_manifest_is_blocked_without_traceback(tmp_path):
+    csv_path = tmp_path / "measured_positions.csv"
+    manifest_path = tmp_path / "manifest.json"
+    _write_measurements(csv_path)
+    manifest_path.write_text("[1, 2, 3]", encoding="utf-8")
+
+    summary = validate_bundle(csv_path, manifest_path)
+
+    assert summary["bundle_status"] == "blocked"
+    assert "manifest must be a JSON object" in summary["errors"]
