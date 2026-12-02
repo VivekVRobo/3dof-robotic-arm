@@ -117,6 +117,10 @@ def validate_bundle(
         )
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if not isinstance(manifest, dict):
+        errors.append("manifest must be a JSON object")
+        manifest = {}
+
     if manifest.get("schema_version") != 1:
         errors.append("manifest schema_version must be 1")
     if manifest.get("evidence_type") != "physical-measurement":
