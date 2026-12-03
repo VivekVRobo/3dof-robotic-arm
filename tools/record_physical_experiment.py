@@ -112,7 +112,10 @@ def _parse_observation(raw: str) -> tuple[float, float, float] | None:
     parts = [part.strip() for part in text.split(",")]
     if len(parts) != 3:
         raise ValueError("enter x,y,z or 'skip'")
-    return float(parts[0]), float(parts[1]), float(parts[2])
+    values = tuple(float(parts[index]) for index in range(3))
+    if not all(math.isfinite(value) for value in values):
+        raise ValueError("observed coordinates must be finite numbers")
+    return values
 
 
 def _summary(observations: Iterable[Observation]) -> dict[str, float]:
