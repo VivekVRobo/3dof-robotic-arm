@@ -6,6 +6,8 @@ def lerp(a: float, b: float, t: float) -> float:
 
 
 def cartesian_line(start: tuple[float, float, float], end: tuple[float, float, float], steps: int) -> list[tuple[float, float, float]]:
+    if len(start) != 3 or len(end) != 3:
+        raise ValueError("start and end must each contain three Cartesian coordinates")
     if steps < 2:
         raise ValueError("steps must be >= 2")
     return [
