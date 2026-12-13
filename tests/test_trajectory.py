@@ -13,3 +13,16 @@ def test_cartesian_line_endpoints():
 def test_steps_validation():
     with pytest.raises(ValueError):
         cartesian_line((0, 0, 0), (1, 1, 1), 1)
+
+
+@pytest.mark.parametrize("start, end", [
+    ((0, 0), (1, 1, 1)),
+    ((0, 0, 0), (1, 1)),
+    ((0, 0, 0, 0), (1, 1, 1)),
+    ((0, 0, 0), (1, 1, 1, 1)),
+    ((0, 0), (1, 1)),
+    ((0, 0, 0, 0), (1, 1, 1, 1)),
+])
+def test_cartesian_line_rejects_invalid_point_dimensions(start, end):
+    with pytest.raises(ValueError, match="three Cartesian coordinates"):
+        cartesian_line(start, end, 3)
